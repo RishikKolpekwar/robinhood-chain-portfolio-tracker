@@ -1,0 +1,143 @@
+/* Minimal styling — intentionally tiny so the focus stays on App.jsx.
+   Dark theme, one centered card. */
+
+:root {
+  --bg: #0b0e11;
+  --card: #15191f;
+  --ink: #e8eaed;
+  --muted: #8b939c;
+  --accent: #00e08a;
+  --error: #ff6b6b;
+  --border: #232a32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.app__header { text-align: center; }
+.app__header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.app__subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* The page is a vertical stack of cards ("panels"), one per section. */
+.stack {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Consistent header row for every panel: a title + an optional action button. */
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.panel__title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+
+.status { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
+.status--on { color: var(--accent); }
+.status--off { color: var(--muted); }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  background: #0c1015;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  word-break: break-all;
+}
+.mono--full { font-size: 0.8rem; color: var(--muted); }
+
+.hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #062a1c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn--ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.error { margin: 0; color: var(--error); font-size: 0.88rem; }
+
+/* ---- Module 3: stock-token list ---- */
+.token { display: flex; flex-direction: column; gap: 0.3rem; }
+.token__row { display: flex; align-items: baseline; gap: 0.5rem; }
+.token__sym { font-weight: 700; }
+.token__name { color: var(--muted); font-size: 0.85rem; }
+.token__link { margin-left: auto; color: var(--accent); font-size: 0.78rem; text-decoration: none; }
+.token__link:hover { text-decoration: underline; }
+
+.btn--small { padding: 0.35rem 0.6rem; font-size: 0.78rem; }
+
+/* Module 5: portfolio total — the headline number. */
+.headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.headline__label { font-size: 0.8rem; color: var(--muted); }
+.headline__num { font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
+
+/* Module 6b: transaction history rows. */
+.tx { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+.tx:last-of-type { border-bottom: none; }
+.tx__row { display: flex; align-items: baseline; gap: 0.5rem; }
+.tx__amount { font-weight: 600; }
+.tx__time { margin-left: auto; color: var(--muted); font-size: 0.78rem; }
+
+.badge {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.badge--in { color: var(--accent); border-color: var(--accent); }
+.badge--out { color: var(--error); border-color: var(--error); }
+.badge--self { color: var(--muted); }
+.badge--split { color: #e0b400; border-color: #e0b400; align-self: flex-start; }

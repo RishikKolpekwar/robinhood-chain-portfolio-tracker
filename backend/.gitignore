@@ -1,0 +1,7 @@
+# Secrets — the key must never be committed (the M6a point).
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc

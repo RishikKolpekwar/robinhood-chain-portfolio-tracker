@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Local secrets — M4 Finnhub key etc. Never commit a real .env.
+.env
+.env.*
+!.env.example

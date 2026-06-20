@@ -1,0 +1,31 @@
+# ---- Secrets (NEVER commit) ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+*.local
+.vite/
+
+# ---- Python / backend ----
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- Internal / not for publication (root .md files except README) ----
+/*.md
+!/README.md
+docs/
+
+# ---- OS / editor ----
+.DS_Store
+*.log
+.idea/
+.vscode/
